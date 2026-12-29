@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="430" viewBox="0 0 880 430" role="img" aria-label="kvkk-ai-guard live PreToolUse firewall demo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#11151C"/>
+      <stop offset="100%" stop-color="#0B0E14"/>
+    </linearGradient>
+    <clipPath id="win">
+      <rect x="8" y="8" width="864" height="414" rx="14" ry="14"/>
+    </clipPath>
+  </defs>
+
+  <rect x="8" y="8" width="864" height="414" rx="14" ry="14" fill="url(#bg)" stroke="#242C3A" stroke-width="1.5"/>
+
+  <g clip-path="url(#win)">
+    <!-- Title bar -->
+    <rect x="8" y="8" width="864" height="40" fill="#161B24"/>
+    <line x1="8" y1="48" x2="872" y2="48" stroke="#242C3A" stroke-width="1"/>
+    <circle cx="32" cy="28" r="6" fill="#E05D5D"/>
+    <circle cx="52" cy="28" r="6" fill="#E5B567"/>
+    <circle cx="72" cy="28" r="6" fill="#5CB874"/>
+    <text x="440" y="32" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">kvkk-ai-guard — PreToolUse Firewall (Antigravity + Claude Code)</text>
+
+    <!-- Command -->
+    <text x="32" y="82" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">$</text>
+    <text x="48" y="82" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14">python3 install.py demo</text>
+    <text x="32" y="106" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">kvkk-ai-guard v0.1.0 · Zero-Dependency · Fail-Closed · Zero-PII Audit Log</text>
+
+    <!-- Row 1: TCKN DENY -->
+    <rect x="32" y="124" width="108" height="24" rx="5" fill="#3B1519" stroke="#F85149" stroke-width="1"/>
+    <text x="86" y="140" text-anchor="middle" fill="#FF7B72" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">DENY · TCKN</text>
+    <text x="154" y="140" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600">search_web("Hasta 10000000146 tahlil sonucu")</text>
+    <text x="154" y="159" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">Mod-11 dogrulandi -> sorgu bilgisayardan cikmadan durduruldu</text>
+
+    <!-- Row 2: IBAN DENY -->
+    <rect x="32" y="176" width="108" height="24" rx="5" fill="#3B1519" stroke="#F85149" stroke-width="1"/>
+    <text x="86" y="192" text-anchor="middle" fill="#FF7B72" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">DENY · IBAN</text>
+    <text x="154" y="192" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600">search_web("Dekont TR330006100519786457841326")</text>
+    <text x="154" y="211" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">ISO 13616 Mod-97 dogrulandi -> dis aktarim engellendi</text>
+
+    <!-- Row 3: PHONE DENY -->
+    <rect x="32" y="228" width="108" height="24" rx="5" fill="#3B1519" stroke="#F85149" stroke-width="1"/>
+    <text x="86" y="244" text-anchor="middle" fill="#FF7B72" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">DENY · TEL</text>
+    <text x="154" y="244" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600">mcp:exa/search("Danisan iletisim 0532 123 45 67")</text>
+    <text x="154" y="263" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">TR cep telefonu tespit edildi -> MCP cagrisi durduruldu</text>
+
+    <!-- Row 4: CLEAN ALLOW -->
+    <rect x="32" y="280" width="108" height="24" rx="5" fill="#122B1E" stroke="#3FB950" stroke-width="1"/>
+    <text x="86" y="296" text-anchor="middle" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">ALLOW · OK</text>
+    <text x="154" y="296" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600">search_web("EFSA pediatric iron intake 2026")</text>
+    <text x="154" y="315" fill="#56D364" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">Kisisel veri yok -> anonim sorguya izin verildi</text>
+
+    <!-- Divider + Mask box -->
+    <line x1="32" y1="336" x2="848" y2="336" stroke="#242C3A" stroke-width="1"/>
+    <text x="32" y="362" fill="#79C0FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700">CLI MASKELEME (cat notlar.txt | python3 install.py mask)</text>
+    <text x="32" y="384" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">Girdi : Danisan TCKN: 10000000146, Tel: 0532 123 45 67, IBAN: TR330006100519786457841326</text>
+    <text x="32" y="404" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">Cikti : Danisan TCKN: [TCKN], Tel: [PHONE], IBAN: [IBAN]</text>
+  </g>
+</svg>

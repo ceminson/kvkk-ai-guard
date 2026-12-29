@@ -1,29 +1,21 @@
 # kvkk-ai-guard
 
-**Google Antigravity ve Claude Code icin sifir bagimlilikli KVKK / Turkce PII PreToolUse guvenlik duvari.**
+[![CI](https://github.com/ceminson/kvkk-ai-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/ceminson/kvkk-ai-guard/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](pyproject.toml)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-0%20(stdlib)-11151C.svg)](kvkk_ai_guard/detector.py)
 
-[English README](README.en.md)
+**Google Antigravity ve Claude Code icin sifir bagimlilikli KVKK / Turkce PII `PreToolUse` guvenlik duvari.**
+
+[English README](README.en.md) · [Guvenlik Politikasi](SECURITY.md)
+
+<p align="center">
+  <img src="assets/demo-terminal.svg" alt="kvkk-ai-guard live PreToolUse firewall demo" width="880" />
+</p>
 
 Yapay zeka ajanlarina "kisisel veri paylasma" diye prompt yazmak yetmez — uzun oturumlarda ajan bir web aramasina veya dis MCP sunucusuna yanlislikla T.C. kimlik numarasi, IBAN, cep telefonu ya da musteri/hasta/ogrenci adini yazabilir.
 
 `kvkk-ai-guard`, **sorgu bilgisayarinizdan cikmadan hemen once** (`PreToolUse` hook katmaninda) devreye girer ve kisisel veriyi **kod duzeyinde durdurur**.
-
-```text
-$ python3 install.py demo
-kvkk-ai-guard v0.1.0 — Canli PreToolUse Kalkan Demosu
-
-  [ENGEL (DENY)] Kacak TCKN (mod-11 gecerli)
-                 -> KVKK Guard: Disariya giden 'search_web' sorgusunda T.C. kimlik numarasi (TCKN) tespit edildi.
-  [ENGEL (DENY)] Kacak TR IBAN (mod-97 gecerli)
-                 -> KVKK Guard: Disariya giden 'search_web' sorgusunda TR IBAN numarasi (IBAN) tespit edildi.
-  [ENGEL (DENY)] Kacak Cep Telefonu
-                 -> KVKK Guard: Disariya giden 'mcp:exa/search' sorgusunda cep telefonu numarasi (PHONE) tespit edildi.
-  [IZIN  (ALLOW)] Temiz Anonim Sorgu
-
-Maskeleme Ornegi:
-  Girdi : Danisan TCKN: 10000000146, Tel: 0532 123 45 67, IBAN: TR330006100519786457841326
-  Cikti : Danisan TCKN: [TCKN], Tel: [PHONE], IBAN: [IBAN]
-```
 
 ---
 
