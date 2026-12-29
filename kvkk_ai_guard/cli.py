@@ -34,6 +34,10 @@ def _cmd_demo() -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if hasattr(sys.stdin, "reconfigure"):
+        sys.stdin.reconfigure(encoding="utf-8-sig", errors="replace")
     ap = argparse.ArgumentParser(
         prog="kvkk-guard",
         description="KVKK / Turkish PII PreToolUse firewall for Antigravity & Claude Code",

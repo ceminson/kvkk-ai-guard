@@ -144,6 +144,7 @@ class TestHookProtocols(unittest.TestCase):
             input=nested,
             capture_output=True,
             text=True,
+            encoding="utf-8",
         )
         self.assertEqual(r_deny.returncode, 0)
         out = json.loads(r_deny.stdout)
@@ -156,6 +157,7 @@ class TestHookProtocols(unittest.TestCase):
             input=clean,
             capture_output=True,
             text=True,
+            encoding="utf-8",
         )
         self.assertEqual(r_ok.returncode, 0)
         self.assertEqual(r_ok.stdout.strip(), "")
