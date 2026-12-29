@@ -1,16 +1,20 @@
 # kvkk-ai-guard
 
 [![CI](https://github.com/ceminson/kvkk-ai-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/ceminson/kvkk-ai-guard/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](pyproject.toml)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-0%20(stdlib)-11151C.svg)](kvkk_ai_guard/detector.py)
+[![License: MIT](https://img.shields.io/badge/License-MIT-B0180E.svg)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-211B16.svg)](pyproject.toml)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-0%20(stdlib)-54473D.svg)](kvkk_ai_guard/detector.py)
 
 **Google Antigravity ve Claude Code icin sifir bagimlilikli KVKK / Turkce PII `PreToolUse` guvenlik duvari.**
 
 [English README](README.en.md) · [Guvenlik Politikasi](SECURITY.md)
 
 <p align="center">
-  <img src="assets/demo-terminal.svg" alt="kvkk-ai-guard live PreToolUse firewall demo" width="880" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/demo-terminal-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/demo-terminal.svg" />
+    <img src="assets/demo-terminal.svg" alt="kvkk-ai-guard live PreToolUse firewall demo" width="880" />
+  </picture>
 </p>
 
 Yapay zeka ajanlarina "kisisel veri paylasma" diye prompt yazmak yetmez — uzun oturumlarda ajan bir web aramasina veya dis MCP sunucusuna yanlislikla T.C. kimlik numarasi, IBAN, cep telefonu ya da musteri/hasta/ogrenci adini yazabilir.
