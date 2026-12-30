@@ -7,7 +7,7 @@
 
 **Zero-dependency KVKK / Turkish PII `PreToolUse` firewall hook for Google Antigravity and Claude Code.**
 
-[Turkce README](README.md) · [Security Policy](SECURITY.md)
+[Live Zero-Cloud Browser Lab ↗](https://ceminson.github.io/kvkk-ai-guard/) · [Turkce README](README.md) · [Security Policy](SECURITY.md)
 
 <p align="center">
   <picture>

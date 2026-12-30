@@ -7,7 +7,7 @@
 
 **Google Antigravity ve Claude Code icin sifir bagimlilikli KVKK / Turkce PII `PreToolUse` guvenlik duvari.**
 
-[English README](README.en.md) · [Guvenlik Politikasi](SECURITY.md)
+[Canlı Tarayıcı Laboratuvarı (0 Bulut ↗)](https://ceminson.github.io/kvkk-ai-guard/) · [English README](README.en.md) · [Guvenlik Politikasi](SECURITY.md)
 
 <p align="center">
   <picture>

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kvkk-ai-guard — Zero-Cloud Mod-11 / Mod-97 / Luhn PII Firewall Lab</title>
+<style>
+  :root {
+    --bg: #090A0D;
+    --surface: #111318;
+    --surface-2: #171A21;
+    --ink: #F4EFE3;
+    --muted: #9E9587;
+    --line: #28241F;
+    --red: #D92B1C;
+    --red-bg: rgba(217, 43, 28, 0.12);
+    --gold: #C9A96E;
+    --green: #38A169;
+    --green-bg: rgba(56, 161, 105, 0.12);
+  }
+  [data-theme="light"] {
+    --bg: #FAF7F0;
+    --surface: #FFFFFF;
+    --surface-2: #F4EFE4;
+    --ink: #171411;
+    --muted: #5C564F;
+    --line: #E2DACB;
+    --red: #B0180E;
+    --red-bg: #FDF2F1;
+    --gold: #8C6D3F;
+    --green: #0F6A4A;
+    --green-bg: #ECF7F2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    transition: background 0.2s, color 0.2s;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+  header {
+    border-bottom: 1px solid var(--line);
+    padding: 26px 0 22px;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.13em;
+    color: var(--gold);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); display: inline-block; }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 31px;
+    font-weight: 600;
+    margin: 10px 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .sub { margin: 0; color: var(--muted); font-size: 14px; max-width: 760px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .pill {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  main { padding: 24px 0 46px; }
+  .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h2::before { content: ""; width: 3px; height: 15px; background: var(--red); display: inline-block; }
+  textarea, input[type="text"] {
+    width: 100%;
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 11px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  textarea { min-height: 160px; resize: vertical; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+  button {
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.primary { background: var(--red); color: #FFF; border-color: var(--red); }
+  button:hover { opacity: 0.9; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  .kpi { background: var(--surface-2); border: 1px solid var(--line); padding: 9px 10px; }
+  .kpi-v { font-family: Georgia, serif; font-size: 17px; font-weight: 700; white-space: nowrap; }
+  .kpi-v.red { color: var(--red); }
+  .kpi-v.green { color: var(--green); }
+  .kpi-l { font-size: 10.5px; color: var(--muted); }
+  .hit {
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--red);
+    background: var(--red-bg);
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .hit-head {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 2px;
+  }
+  .ok-box {
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--green);
+    background: var(--green-bg);
+    padding: 11px 13px;
+    color: var(--green);
+    font-weight: 600;
+    font-size: 12.5px;
+  }
+  pre {
+    margin: 0;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--ink);
+  }
+  .math-note { font-size: 11.8px; color: var(--muted); margin: 0 0 8px; }
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 18px 0 30px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  a { color: var(--gold); text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top-row">
+      <div class="eyebrow"><span class="dot"></span><span>kvkk-ai-guard &middot; Zero-Cloud Client-Side Firewall Lab &middot; @ceminson</span></div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" id="btnTheme">Ahar / Gece</button>
+        <a href="https://github.com/ceminson/kvkk-ai-guard" style="display:inline-flex;align-items:center;padding:7px 12px;border:1px solid var(--line);font-size:12px;">GitHub Repo ↗</a>
+      </div>
+    </div>
+    <h1>Zero-False-Positive KVKK &amp; PII Firewall</h1>
+    <p class="sub">Test real Mod-11 Turkish National IDs (TCKN), ISO 13616 Mod-97 TR IBANs, Luhn payment cards, phones, emails, and custom blocklists right in your browser. <strong>Zero bytes leave your device.</strong></p>
+    <div class="pill-row">
+      <span class="pill">0 Network Calls</span>
+      <span class="pill">Mod-11 TCKN</span>
+      <span class="pill">Mod-97 TR IBAN</span>
+      <span class="pill">Luhn Card</span>
+      <span class="pill">MIT · Zero Runtime Deps</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section>
+      <div class="card">
+        <h2>1. Outbound Prompt / Document Payload</h2>
+        <textarea id="inp" spellcheck="false"></textarea>
+        <div style="margin-top:10px;">
+          <label for="blk" style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px;">Custom Blocklist (comma-separated sensitive names / project codes)</label>
+          <input type="text" id="blk" value="Project Orion, Ahmet Yilmaz">
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" id="btnScan">Run Firewall Scan &amp; Mask</button>
+          <button type="button" id="btnSample">Load Real + Fake Trap Sample</button>
+          <button type="button" id="btnRestore">Test Lossless Restore</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Redacted Safe Output (Ready for Cloud / MCP)</h2>
+        <pre id="maskedOut"></pre>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h2>3. Mathematical Proof &amp; Findings</h2>
+        <div class="kpis">
+          <div class="kpi"><div class="kpi-v red" id="kHits">0</div><div class="kpi-l">Valid PII Blocked</div></div>
+          <div class="kpi"><div class="kpi-v green" id="kFakes">0</div><div class="kpi-l">Fake Traps Ignored</div></div>
+          <div class="kpi"><div class="kpi-v green" id="kBytes">0 B</div><div class="kpi-l">Outbound Leak</div></div>
+          <div class="kpi"><div class="kpi-v" id="kMs">0.0 ms</div><div class="kpi-l">Local Latency</div></div>
+        </div>
+        <div id="hitsBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>Why Zero False Positives?</h2>
+        <p class="math-note"><strong>TCKN (Mod-11):</strong> <code>d10 = ((7*odd - even) mod 10)</code> and <code>d11 = (sum(d1..d10) mod 10)</code>. Random 11-digit invoice numbers like <code>12345678901</code> fail mathematically and are never blocked.</p>
+        <p class="math-note"><strong>TR IBAN (Mod-97):</strong> ISO 13616 rearrangement must equal <code>1 (mod 97)</code>. Dummy strings like <code>TR000000000000000000000000</code> pass safely.</p>
+        <p class="math-note" style="margin-bottom:0;"><strong>Install CLI Hook:</strong> <code>git clone https://github.com/ceminson/kvkk-ai-guard && python3 kvkk-ai-guard/install.py install</code></p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <strong>kvkk-ai-guard</strong> · Built by Çağrı Eminoğlu (<a href="https://github.com/ceminson">@ceminson</a> · <a href="https://emanetarsiv.com">emanetarsiv.com</a>) · MIT License
+</footer>
+
+<script>
+const SAMPLE = [
+  "Client memo for Project Orion — contact Ahmet Yilmaz.",
+  "Valid TCKN: 10000000146 | Valid TR IBAN: TR330006100519786457841326",
+  "Phone: +90 532 123 45 67 | Email: counsel@example.org",
+  "--- False-Positive Resistance Traps (MUST BE IGNORED) ---",
+  "Invalid 11-digit invoice ID: 12345678901",
+  "Invalid dummy IBAN: TR000000000000000000000000"
+].join("\n");
+
+function validTCKN(s) {
+  if (!/^[1-9]\d{10}$/.test(s)) return false;
+  const d = [...s].map(Number);
+  const odd = d[0] + d[2] + d[4] + d[6] + d[8];
+  const even = d[1] + d[3] + d[5] + d[7];
+  const d10 = ((odd * 7 - even) % 10 + 10) % 10;
+  const d11 = (d.slice(0, 10).reduce((a, b) => a + b, 0)) % 10;
+  return d[9] === d10 && d[10] === d11;
+}
+
+function validTRIBAN(raw) {
+  const s = raw.replace(/\s+/g, "").toUpperCase();
+  if (!/^TR\d{24}$/.test(s)) return false;
+  const rearranged = s.slice(4) + s.slice(0, 4);
+  const expanded = rearranged.replace(/[A-Z]/g, ch => (ch.charCodeAt(0) - 55).toString());
+  let rem = 0;
+  for (const ch of expanded) rem = (rem * 10 + Number(ch)) % 97;
+  return rem === 1;
+}
+
+function validLuhn(raw) {
+  const s = raw.replace(/[\s-]/g, "");
+  if (!/^\d{16,19}$/.test(s)) return false;
+  let sum = 0, alt = false;
+  for (let i = s.length - 1; i >= 0; i--) {
+    let n = Number(s[i]);
+    if (alt) { n *= 2; if (n > 9) n -= 9; }
+    sum += n;
+    alt = !alt;
+  }
+  return sum % 10 === 0;
+}
+
+let lastMap = [];
+let lastMasked = "";
+
+function runScan() {
+  const t0 = performance.now();
+  const src = document.getElementById("inp").value;
+  const blk = document.getElementById("blk").value.split(",").map(x => x.trim()).filter(Boolean);
+  let masked = src;
+  const hits = [];
+  let ignoredFakes = 0;
+  lastMap = [];
+
+  function addHit(type, raw, proof) {
+    const idx = lastMap.length + 1;
+    const token = `[${type}_${idx}]`;
+    lastMap.push([token, raw]);
+    masked = masked.split(raw).join(token);
+    hits.push({ type, token, proof, preview: raw.slice(0, 4) + "..." + raw.slice(-3) });
+  }
+
+  for (const m of src.matchAll(/\bTR(?:\s*\d){24}\b/gi)) {
+    if (validTRIBAN(m[0])) addHit("TR_IBAN", m[0], "ISO 13616 Mod-97 == 1 (VALID)");
+    else ignoredFakes++;
+  }
+  for (const m of src.matchAll(/\b\d{11}\b/g)) {
+    if (validTCKN(m[0])) addHit("TCKN", m[0], "Mod-11 checksum passed (VALID)");
+    else ignoredFakes++;
+  }
+  for (const m of src.matchAll(/\b(?:\d[ -]?){16,19}\b/g)) {
+    const clean = m[0].replace(/[\s-]/g, "");
+    if (clean.length >= 16 && clean.length <= 19 && !src.includes("TR" + clean)) {
+      if (validLuhn(m[0])) addHit("CARD", m[0], "Luhn Mod-10 == 0 (VALID)");
+      else ignoredFakes++;
+    }
+  }
+  for (const m of src.matchAll(/(?:\+90|0)?\s*5\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}\b/g)) {
+    addHit("TR_PHONE", m[0], "Turkish mobile pattern matched");
+  }
+  for (const m of src.matchAll(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g)) {
+    addHit("EMAIL", m[0], "RFC email address matched");
+  }
+  for (const term of blk) {
+    const re = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    const matches = src.match(re);
+    if (matches) addHit("BLOCKLIST", matches[0], "Custom sensitive term blocked");
+  }
+
+  const ms = (performance.now() - t0).toFixed(2);
+  lastMasked = masked;
+  document.getElementById("kHits").textContent = hits.length;
+  document.getElementById("kFakes").textContent = ignoredFakes;
+  document.getElementById("kBytes").textContent = "0 B";
+  document.getElementById("kMs").textContent = ms + " ms";
+  document.getElementById("maskedOut").textContent = masked;
+
+  const box = document.getElementById("hitsBox");
+  if (!hits.length) {
+    box.innerHTML = '<div class="ok-box">PASS — No valid PII detected. Outbound tool call allowed.</div>';
+  } else {
+    box.innerHTML = hits.map(h =>
+      `<div class="hit"><div class="hit-head">BLOCKED · ${h.type} → ${h.token}</div><div>${h.preview} · ${h.proof}</div></div>`
+    ).join("");
+  }
+}
+
+document.getElementById("btnScan").addEventListener("click", runScan);
+document.getElementById("btnSample").addEventListener("click", () => {
+  document.getElementById("inp").value = SAMPLE;
+  runScan();
+});
+document.getElementById("btnRestore").addEventListener("click", () => {
+  let out = lastMasked;
+  for (const [tok, raw] of lastMap) out = out.split(tok).join(raw);
+  const exact = out === document.getElementById("inp").value;
+  document.getElementById("maskedOut").textContent =
+    (exact ? "[100% LOSSLESS ROUND-TRIP VERIFIED]\n\n" : "[DIFF]\n\n") + out;
+});
+document.getElementById("btnTheme").addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme", cur === "light" ? "" : "light");
+});
+
+document.getElementById("inp").value = SAMPLE;
+runScan();
+</script>
+</body>
+</html>
